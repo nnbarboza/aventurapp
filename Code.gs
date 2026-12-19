@@ -8,7 +8,7 @@
           Ejecutar como: yo · Acceso: cualquier usuario.
    Cada cambio de código: Gestionar implementaciones › ✏️ › Versión nueva.
    ============================================================ */
-const VERSION = '0.22.1';
+const VERSION = '0.22.2';
 
 const HEADERS = {
   Usuarios:  ['username', 'nombre', 'avatar', 'color', 'activo', 'pin'],
@@ -542,12 +542,15 @@ function generarVoces() {
   const hay = {}; const it = dir.getFiles(); while (it.hasNext()) hay[it.next().getName()] = true;
   const pend = _readSheet('Escenas').filter(e => String(e.dato || '').trim()).map(e => ({
     file: e.aventura_id + '_' + String(e.num).padStart(2, '0') + '.mp3', dato: String(e.dato).trim() })).filter(e => !hay[e.file]);
-  let n = 0;
+  let n = 0; const fallos = [];
   for (const e of pend) {
     if (Date.now() - t0 > 300000) break;
-    dir.createFile(Utilities.newBlob(_tts(e.dato, VOZ_CHEWIE), 'audio/mpeg', e.file)); n++;
+    try { dir.createFile(Utilities.newBlob(_tts(e.dato, VOZ_CHEWIE), 'audio/mpeg', e.file)); n++; }
+    catch (err) { fallos.push(e.file + ' → ' + e.dato + '\n   (' + String(err.message).slice(0, 160) + ')'); }
   }
-  Logger.log((n === pend.length ? '✅ Listo: ' : '⏳ Faltan ' + (pend.length - n) + ', ejecútalo otra vez. Hechos: ') + n + '. Carpeta: ' + dir.getUrl());
+  const resto = pend.length - n - fallos.length;
+  Logger.log((resto ? '⏳ Faltan ' + resto + ', ejecútalo otra vez. ' : '✅ Listo. ') + 'Hechos: ' + n + '. Carpeta: ' + dir.getUrl());
+  if (fallos.length) Logger.log('⚠️ Google no quiso leer estos ' + fallos.length + ' (pásaselos a Claude para reescribirlos):\n' + fallos.join('\n'));
 }
 
 /** Revisa que cada aventura se pueda jugar: destinos que existen, decisiones con 2 opciones,
