@@ -8,7 +8,7 @@
           Ejecutar como: yo · Acceso: cualquier usuario.
    Cada cambio de código: Gestionar implementaciones › ✏️ › Versión nueva.
    ============================================================ */
-const VERSION = '0.22.0';
+const VERSION = '0.22.1';
 
 const HEADERS = {
   Usuarios:  ['username', 'nombre', 'avatar', 'color', 'activo', 'pin'],
@@ -481,7 +481,7 @@ function _completarV22() {
 /* ---------- v0.14: voz de Chewie con Google Cloud Text-to-Speech ----------
    La clave va en Configuración del proyecto › Propiedades del script › TTS_KEY (nunca en este código: el repo es público). */
 const VOZ_CHEWIE = {
-  name: 'Algieba', languageCode: 'es-419', model: 'gemini-3.8-flash-tts', speakingRate: 1,
+  name: 'Algieba', languageCode: 'es-419', model: 'gemini-3.1-flash-tts-preview', speakingRate: 1,
   prompt: 'Read aloud in a warm, welcoming and playful tone, like a curious little male hamster.'
 };
 
