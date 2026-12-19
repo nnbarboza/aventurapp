@@ -1,7 +1,8 @@
 # Rotula una lámina: python3 rotula.py entrada salida '[["texto", lx, ly, px, py], ...]' [leyenda]
 import sys, json
 from PIL import Image, ImageDraw, ImageFont
-F = ImageFont.truetype('/home/claude/fonts/package/files/fredoka-latin-600-normal.woff', 50)
+import os
+F = ImageFont.truetype('/home/claude/fonts/package/files/fredoka-latin-600-normal.woff', int(os.environ.get('FS', 50)))
 src, out, labs = sys.argv[1], sys.argv[2], json.loads(sys.argv[3])
 ley = json.loads(sys.argv[4]) if len(sys.argv) > 4 else None
 im = Image.open(src).convert('RGB').resize((1536, 1024)); d = ImageDraw.Draw(im)
