@@ -18,7 +18,7 @@ Las láminas se piden en un chat nuevo cada una, para que ChatGPT no mezcle una 
 > Ilustraciones para un libro infantil de "elige tu propia aventura". Mismo estilo EXACTO que las imágenes adjuntas: trazo negro hecho a mano, colores suaves, personajes adorables y graciosos. Sin texto, sin letras y sin números en ninguna parte (tampoco en carteles, libretas o pantallas).
 > Formato: UNA imagen apaisada de 1536×1024 con una cuadrícula de 3 columnas × 3 filas, 9 viñetas iguales de 512×341 (proporción 3:2), separadas por un borde blanco fino. Deja aire alrededor de las cabezas.
 > Personajes:
-> - Gina: niña de 8 años, pelo rubio largo y alborotado, camiseta roja.
+> - Gina: niña de 8 años, pelo rubio largo y alborotado, camiseta lila.
 > - Tío Andrés: el hombre de la foto adjunta, dibujado en el mismo estilo de cuento: unos 40 años, calvo, ojos claros, barba. Lleva bata blanca de médico abierta encima de un jersey azul marino. Es neurólogo, simpático y bromista.
 > - Chewie: el hámster de los stickers adjuntos. En esta historia está resfriado: hocico rosado y húmedo, a veces con una gotita de moco.
 > Ambientación: la consulta del Tío Andrés en un hospital de Barcelona: luminosa, con camilla, mesa con ordenador, un maletín de médico, láminas enmarcadas en la pared vistas de lejos y sin detalles, y la ventana con sol.
