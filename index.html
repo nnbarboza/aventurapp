@@ -98,6 +98,26 @@ h1,h2,h3{font-family:var(--fd);margin:0;line-height:1.1}
 .lam-n{flex-shrink:0;width:28px;height:28px;border-radius:50%;background:var(--ink);color:#fff;font:700 14px/28px var(--fd);text-align:center}
 .lam-n.lam-dedo{background:none;font-size:20px}
 .lam-prog{font-size:13px;color:var(--ink2);text-align:right;margin:4px 2px 12px}
+.lam-max{position:absolute;top:8px;right:8px;width:36px;height:36px;border-radius:10px;border:2px solid var(--soft2);background:rgba(255,253,248,.92);color:var(--ink);display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer;box-shadow:0 2px 6px rgba(43,33,27,.18)}
+body.lam-abierta{overflow:hidden}
+.lam-full{position:fixed;inset:0;z-index:1000;background:#1E1712;display:flex;align-items:center;justify-content:center;padding:calc(env(safe-area-inset-top) + 52px) 10px calc(env(safe-area-inset-bottom) + 12px)}
+.lam-full-in{width:100%;display:flex;flex-direction:column;gap:10px;align-items:center}
+.lam-full .lam-box{width:100%}
+.lam-full .lam{margin:0;border:none;border-radius:14px}
+.lam-full .lam-side{width:100%}
+.lam-full .lam-prog{color:#E9D7C0;margin:4px 2px 0}
+.lam-full .lam-p{width:30px;height:30px;font-size:14px}
+.lam-x{position:fixed;top:calc(env(safe-area-inset-top) + 10px);right:12px;width:40px;height:40px;border-radius:50%;border:none;background:var(--paper);color:var(--ink);font:700 18px var(--fd);cursor:pointer;z-index:2}
+.lam-gira{color:#E9D7C0;font-size:13px;text-align:center;margin-top:10px}
+@media (orientation:landscape){
+  .lam-full{padding:calc(env(safe-area-inset-top) + 8px) calc(env(safe-area-inset-right) + 12px) calc(env(safe-area-inset-bottom) + 8px) calc(env(safe-area-inset-left) + 12px)}
+  .lam-full-in{flex-direction:row;align-items:center;gap:14px;height:100%}
+  .lam-full .lam-box{flex:1;min-width:0;display:flex;justify-content:center}
+  .lam-full .lam{width:min(100%, calc((100vh - 16px) * 1.5));width:min(100%, calc((100dvh - 16px) * 1.5))}
+  .lam-full .lam-side{width:250px;flex-shrink:0;padding-top:44px}
+  .lam-full .lam-p{width:34px;height:34px;font-size:16px}
+  .lam-gira{display:none}
+}
 @media (prefers-reduced-motion:reduce){.lam-p::after{animation:none}}
 .chewie-zona{margin:0 0 14px}
 .hot{position:relative;display:flex;align-items:flex-end;gap:10px;border:0;padding:0;background:none;font-family:var(--fd);font-weight:600;font-size:16px;color:var(--ocre)}
@@ -481,7 +501,7 @@ nav.oculta{display:none}
    ESCOGE TU PROPIA AVENTURApp
    index.html único · vanilla JS · Apps Script + Sheet · PWA
    ============================================================ */
-const APP_VERSION = '0.21.0';
+const APP_VERSION = '0.21.1';
 /* Pega aquí la URL /exec del Apps Script. Vacío = modo local con la aventura de ejemplo. */
 const BACKEND_URL = 'https://script.google.com/macros/s/AKfycbypZOysAz3xOg1Lbht-I01d9QsWDnDg6jmFww89C54wtvCJkVqfXAaB_dj1gRJ5eYE9/exec';
 
@@ -750,15 +770,37 @@ document.addEventListener('error', function(e){
 const ilusEscena = (aid, e) => ilus(kitDe(aid), e, 'escenas');
 /* Láminas interactivas: puntos [x%, y%, nombre, explicación] sobre la imagen de la escena. */
 const LAMINAS = {"sentidos_07": [[58.9, 75.4, "Mensaje de la mano", "La mano toca la pelota y sus sensores mandan un aviso: «¡Toco algo redondo!». Las flechas azules muestran el camino del aviso."], [41.7, 75.2, "Nervios", "Son como cables finísimos. En el brazo van dos: uno lleva los avisos hacia arriba y otro trae las órdenes hacia abajo."], [22.0, 63.5, "Médula espinal", "Un cordón de nervios que baja por dentro de la columna. Lleva los mensajes entre el cerebro y el resto del cuerpo."], [40.4, 16.6, "Cerebro", "Recibe el aviso y decide qué hacer: «¡Es una pelota, agárrala!»."], [29.6, 39.1, "Orden del cerebro", "Las flechas naranjas muestran la orden, que baja del cerebro por la médula y los nervios hasta los músculos."], [36.5, 60.5, "Músculos", "Reciben la orden y se encogen. Así mueven los huesos y la mano agarra la pelota."]], "sentidos_09": [[29.6, 31.4, "Córnea", "La ventana transparente de la parte de delante del ojo. Por aquí entra la luz."], [36.0, 33.7, "Iris", "La parte de color del ojo: marrón, azul, verde… Es un músculo que abre y cierra la pupila."], [33.7, 54.7, "Pupila", "El agujerito negro del centro del iris. Se hace pequeña con mucha luz y grande en la oscuridad."], [42.6, 64.5, "Cristalino", "Una lente transparente que enfoca la luz sobre la retina."], [79.3, 31.2, "Retina", "La capa del fondo del ojo. Capta la luz y los colores."], [75.8, 51.8, "La imagen al revés", "La imagen llega a la retina cabeza abajo. ¡Es el cerebro quien le da la vuelta!"], [93.8, 66.4, "Nervio óptico", "Lleva el mensaje de la retina hasta el cerebro."]], "sentidos_12": [[14.0, 29.3, "Oreja", "Recoge los sonidos, como un embudo."], [36.5, 44.4, "Conducto auditivo", "El túnel por el que viaja el sonido. Aquí se forma la cera, que protege el oído."], [47.0, 55.7, "Tímpano", "Una piel finita, como la de un tambor. El sonido la hace vibrar."], [50.5, 37.6, "Martillo", "El primero de tres huesecillos. Está pegado al tímpano y vibra con él."], [58.6, 42.0, "Yunque", "El huesecillo del medio. Pasa la vibración del martillo al estribo."], [64.1, 50.8, "Estribo", "El hueso más pequeño de todo el cuerpo: mide como un grano de arroz."], [81.4, 56.6, "Caracol", "Tiene forma de concha de caracol. Convierte las vibraciones en mensajes para el cerebro."], [93.8, 41.0, "Nervio auditivo", "Lleva el mensaje del caracol hasta el cerebro."], [78.1, 24.4, "Canales semicirculares", "No sirven para oír: sirven para el equilibrio. Por eso, si das muchas vueltas, te mareas."]], "sentidos_15": [[23.4, 68.4, "El olor", "Partículas diminutas que salen de la flor, flotan en el aire y entran por la nariz."], [30.6, 64.0, "Orificio nasal", "La entrada de la nariz. Tenemos dos."], [45.6, 58.6, "Fosa nasal", "El hueco de dentro de la nariz. Los pelitos y el moco atrapan el polvo, y el aire se calienta."], [58.9, 43.8, "Pituitaria amarilla", "Está arriba del todo, en el techo de la nariz. Capta los olores."], [77.1, 22.9, "Nervio olfativo", "Lleva el mensaje del olor hasta el cerebro."], [61.8, 16.6, "Cerebro", "Aquí reconocemos el olor: «¡Huele a flores!»."]], "sentidos_17": [[30.6, 45.9, "Papilas gustativas", "Los bultitos que cubren toda la lengua. Hay miles."], [27.3, 19.0, "Papilas en forma de V", "Son las más grandes y están al fondo de la lengua."], [65.4, 32.2, "Botón gustativo", "Está dentro de las papilas. Nota los sabores por el agujerito de arriba."], [69.7, 54.7, "Nervio", "Lleva el mensaje del sabor hasta el cerebro."], [12.4, 84.0, "Dulce", "Como la miel o la fruta madura."], [31.2, 85.0, "Salado", "Como la sal o las patatas fritas."], [47.5, 85.0, "Ácido", "Como el limón o el yogur."], [67.7, 85.0, "Amargo", "Como el café o el chocolate muy negro."], [88.5, 85.0, "Umami", "El sabor sabroso del queso curado, el jamón o el tomate maduro."]], "sentidos_21": [[16.6, 32.2, "Epidermis", "La capa de fuera de la piel. Se renueva sin parar."], [85.9, 45.9, "Dermis", "La capa del medio. Aquí están los sensores, los vasos sanguíneos y las raíces de los pelos."], [16.3, 85.9, "Hipodermis", "Una capa de grasa que nos protege del frío y de los golpes."], [32.9, 13.7, "Pelo", "Nace en una bolsita de la dermis, llena de nervios: por eso notas cuando te tocan un pelo."], [71.6, 54.7, "Glándula del sudor", "Fabrica el sudor, que sale por un poro y nos refresca."], [36.5, 39.1, "Dolor, frío y calor", "Unas terminaciones de nervio, como raicitas, que notan el dolor, el frío y el calor."], [53.1, 40.0, "Tacto suave", "Notan las caricias y las cosquillas. En las yemas de los dedos hay muchísimos."], [58.6, 67.4, "Presión", "Está más hondo. Nota cuando algo aprieta la piel."], [25.1, 87.9, "Nervio", "Recoge los mensajes de todos los sensores y los lleva hacia el cerebro."]], "sentidos_25": [[39.1, 54.7, "Martillo de reflejos", "Da un golpecito justo debajo de la rótula."], [34.4, 46.4, "Tendón", "Une el músculo con el hueso. Con el golpecito, el músculo se estira de repente."], [33.5, 39.1, "Rótula", "El hueso redondo de la rodilla."], [18.9, 29.3, "Músculo del muslo", "Nota que se ha estirado y manda un aviso."], [42.3, 14.6, "Aviso a la médula", "La flecha azul: el aviso viaja por un nervio hasta la médula espinal."], [80.4, 40.0, "Médula espinal", "¡Es la que da la orden! Responde ella sola, sin esperar al cerebro. Por eso es tan rápido."], [45.6, 29.3, "Orden al músculo", "La flecha naranja: la orden vuelve al músculo, que se encoge… ¡y la pierna da una patadita!"], [60.5, 43.0, "Vértebra", "Uno de los huesos de la columna. Protege la médula espinal."]]};
-function lamina(aid, e){
+function lamina(aid, e, full){
   const k = aid + '_' + String(e.num).padStart(2, '0'), P = LAMINAS[k]; if(!P) return '';
   const v = (state.lamVistos = state.lamVistos || {})[k] || new Set(), sel = state.lamSel && state.lamSel[k];
   const info = sel != null ? `<span class="lam-n">${sel + 1}</span><span><b>${esc(P[sel][2])}</b><br>${esc(P[sel][3])}</span>`
     : `<span class="lam-n lam-dedo">👆</span><span>Toca los números para descubrir cada parte.</span>`;
-  return `<div class="lam" data-lamk="${k}"><img src="img/escenas/${k}.webp" alt="Lámina: ${esc(e.titulo)}">` +
-    P.map((p, i) => `<button class="lam-p ${v.has(i) ? 'visto' : ''} ${sel === i ? 'sel' : ''}" style="left:${p[0]}%;top:${p[1]}%" data-lam="${i}" aria-label="${esc(p[2])}">${i + 1}</button>`).join('') +
-    `</div><div class="lam-info">${info}</div><div class="lam-prog">${v.size === P.length ? '⭐ ¡Has descubierto todas las partes!' : `Descubiertas: ${v.size} de ${P.length}`}</div>`;
+  const img = `<div class="lam"><img src="img/escenas/${k}.webp" alt="Lámina: ${esc(e.titulo)}">` +
+    P.map((p, i) => `<button class="lam-p ${v.has(i) ? 'visto' : ''} ${sel === i ? 'sel' : ''}" style="left:${p[0]}%;top:${p[1]}%" data-lam="${i}" data-lamk="${k}" aria-label="${esc(p[2])}">${i + 1}</button>`).join('') +
+    (full ? '' : `<button class="lam-max" data-lammax="${k}" aria-label="Ver la lámina en grande"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>`) + `</div>`;
+  const pie = `<div class="lam-info">${info}</div><div class="lam-prog">${v.size === P.length ? '⭐ ¡Has descubierto todas las partes!' : `Descubiertas: ${v.size} de ${P.length}`}</div>`;
+  return full ? `<div class="lam-box">${img}</div><div class="lam-side">${pie}<div class="lam-gira">📱 Gira el móvil para verla más grande</div></div>` : img + pie;
 }
+function lamRepintar(k){
+  const aid = k.slice(0, -3), e = escenasDe(aid)[Number(k.slice(-2))]; if(!e) return;
+  document.querySelectorAll(`[data-lamroot="${k}"]`).forEach(r => { r.innerHTML = lamina(aid, e, r.dataset.full === '1'); });
+}
+function lamAbrir(k){
+  lamCerrar();
+  const d = document.createElement('div'); d.className = 'lam-full'; d.id = 'lamFull';
+  d.innerHTML = `<button class="lam-x" data-lamcerrar aria-label="Cerrar">✕</button><div class="lam-full-in" data-lamroot="${k}" data-full="1"></div>`;
+  document.body.appendChild(d); document.body.classList.add('lam-abierta'); lamRepintar(k);
+}
+function lamCerrar(){ const d = $('#lamFull'); if(d) d.remove(); document.body.classList.remove('lam-abierta'); }
+document.addEventListener('click', ev => {
+  const p = ev.target.closest('[data-lam]');
+  if(p){ const k = p.dataset.lamk, i = Number(p.dataset.lam);
+    (state.lamVistos = state.lamVistos || {})[k] = (state.lamVistos[k] || new Set()).add(i);
+    (state.lamSel = state.lamSel || {})[k] = i; lamRepintar(k); return; }
+  const m = ev.target.closest('[data-lammax]'); if(m) return lamAbrir(m.dataset.lammax);
+  if(ev.target.closest('[data-lamcerrar]')) return lamCerrar();
+});
+document.addEventListener('keydown', ev => { if(ev.key === 'Escape') lamCerrar(); });
 const ilusAventura = (a) => ilus(norm(a.kit) || 'paleolitico', a, 'aventuras');
 
 /* ============================================================
@@ -1257,7 +1299,7 @@ function panel(aid, e, elegida, activa, nuevo, ev, inv){
   const fin = esFinal(e), feliz = e.tipo === 'final';
   let h = `<article class="pan ${fin ? (feliz ? 'final' : 'fin') : ''} ${nuevo ? 'nuevo' : ''}">
     <div class="pan-h"><span class="num">${e.num}</span><h2>${esc(e.titulo)}</h2>${e.sonido ? `<span class="sonido" aria-hidden="true">${esc(e.sonido)}</span>` : ''}</div>
-    ${LAMINAS[aid + '_' + String(e.num).padStart(2, '0')] ? `<div class="lam-wrap">${lamina(aid, e)}</div>` : `<div class="ilus-wrap">${ilusEscena(aid, e)}</div>`}
+    ${LAMINAS[aid + '_' + String(e.num).padStart(2, '0')] ? `<div class="lam-wrap" data-lamroot="${aid}_${String(e.num).padStart(2, '0')}">${lamina(aid, e)}</div>` : `<div class="ilus-wrap">${ilusEscena(aid, e)}</div>`}
     <p class="txt">${esc(e.texto)}</p>`;
   if(!fin && e.dato) h += `<div class="chewie-zona" data-zona="${e.num}">${hotChewie(aid, e.num)}</div>`;
   if(ev && (ev.gana.length || ev.gasta.length || ev.falta.length)) h += `<div class="mov">` +
@@ -1289,14 +1331,6 @@ function panel(aid, e, elegida, activa, nuevo, ev, inv){
 }
 $('#s-juego').addEventListener('click', e => {
   const op = e.target.closest('[data-op]'); if(op) return elegir(op.dataset.op);
-  const lp = e.target.closest('[data-lam]');
-  if(lp){
-    const w = lp.closest('[data-lamk]'), k = w.dataset.lamk, i = Number(lp.dataset.lam), aid = state.juegoAid;
-    (state.lamVistos = state.lamVistos || {})[k] = (state.lamVistos[k] || new Set()).add(i);
-    (state.lamSel = state.lamSel || {})[k] = i;
-    w.parentNode.innerHTML = lamina(aid, escenasDe(aid)[Number(k.slice(-2))]);
-    return;
-  }
   const vz = e.target.closest('[data-voz]'); if(vz){ const ev = escenasDe(state.juegoAid)[Number(vz.dataset.voz)]; if(ev) chewieHabla(state.juegoAid, ev.num); return; }
   const cc = e.target.closest('[data-cerrar-chewie]');
   if(cc && !e.target.closest('[data-voz]')){ const z = cc.closest('[data-zona]'); chewieCalla(); if(z) z.innerHTML = hotChewie(state.juegoAid, Number(z.dataset.zona)); return; }
